@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Codificación y adaptación a móviles -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Digital</title>
+    <!-- Hoja de estilos externa -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Biblioteca Digital</h1>
+        <p>Consulta nuestros catálogos del libros</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Libros disponibles</h2>
+            <!-- Cada article representa un libro -->
+            <div id="listaLibros">
+                <article class="libro">
+                    <h3>Fundamentos de programación</h3>
+                    <p>Introducción a la programación.</p>
+                </article>
+                <article class="libro">
+                    <h3>Aprendiendo Python</h3>
+                    <p>Fundamentos del lenguaje Python.</p>
+                </article>
+                <article class="libro">
+                    <h3>Desarrollo web</h3>
+                    <p>HTML, CSS y JavaScript.</p>
+                </article>
+            </div>
+            <!-- Aquí mostraremos el contador y los errores -->
+            <p id="contador" aria-live="polite"></p>
+        </section>
+    </main>
+    <footer><p>Biblioteca Digital 2026</p></footer>
+    <!-- Cargamos JavaScript después del HTML -->
+    <script src="script.js"></script>
+</body>
+</html>
