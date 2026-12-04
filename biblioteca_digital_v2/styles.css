@@ -1,0 +1,37 @@
+/* Aspecto general: tipografía, fondo y margen exterior */
+body {
+ font-family: Arial, sans-serif;
+ background-color: #f4f6f8;
+ margin: 20px;
+ color: #263548;
+}
+/* Identidad visual del encabezado */
+header {
+ background-color: #163556;
+ color: white;
+ padding: 20px;
+ border-radius: 10px;
+}
+header h1 { font-size: 28px; margin: 0; }
+header p { font-size: 16px; }
+/* Limitamos el ancho y centramos el catálogo */
+main { max-width: 900px; margin: 20px auto; }
+h2 { font-size: 22px; color: #163556; }
+/* La clase libro sirve para todos los artículos */
+.libro {
+ background-color: white;
+ padding: 15px;
+ margin-bottom: 15px;
+ border: 1px solid lightgray;
+ border-left: 4px solid #2563eb;
+ border-radius: 8px;
+}
+.libro h3 { font-size: 18px; margin: 0; }
+.libro p { font-size: 14px; color: #555555; }
+footer { text-align: center; font-size: 12px; color: #666666; }
+
+#buscar {
+ width: 100%; padding: 10px; margin-bottom: 15px;
+ border: 1px solid lightgray; border-radius: 8px;
+ font-size: 16px; box-sizing: border-box;
+}

@@ -45,7 +45,3 @@ def estilos():
 @app.get("/script.js")
 def javascript():
     return FileResponse(BASE_DIR / "script.js", media_type="application/javascript")
-
-@app.get("/gay")
-def javascript():
-    return "Josue cabro"
