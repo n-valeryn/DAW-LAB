@@ -8,9 +8,9 @@ let libros = [];
 
 function mostrarLibros (lista) {
     
-    catalogo.replaceChildren(); // Evita duplicar los artículos.
+    /* catalogo.replaceChildren(); // Evita duplicar los artículos.
     lista.forEach( libro => {
-        
+
         const articulo = document.createElement("article");
         const titulo = document.createElement("h3");
         const autor = document.createElement("p");
@@ -21,17 +21,18 @@ function mostrarLibros (lista) {
         articulo.append(titulo, autor);
         catalogo.appendChild(articulo);
 
-    });
+    }); */
 
-    /* catalogo.innerHTML = "";
+    catalogo.innerHTML = "";
+    
     lista.forEach(libro => {
-        catalogo.append (`
+        catalogo.innerHTML += `
         <article>
             <h3>${libro.titulo}</h3>
             <p>${libro.autor}</p>
         </article>
-        `);
-    }); */
+        `;
+    });
     
     mensaje.textContent = "Libros disponibles: "+lista.length;
 }
@@ -51,10 +52,9 @@ async function cargarLibros() {
         
         mensaje.textContent = "Sin libros";
         console.log(error);
-        
-    }
-    
+    }    
 }
+
 
 function filtrarLibros() {
     
@@ -68,6 +68,7 @@ function filtrarLibros() {
     }
 }
 buscador.addEventListener("input", filtrarLibros);
+
 
 formulario.addEventListener("submit", function (evento) {
     evento.preventDefault();
