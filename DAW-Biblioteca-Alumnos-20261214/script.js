@@ -1,0 +1,83 @@
+// PARTE YA PREPARADA: consultar, mostrar y buscar libros.
+const lista = document.getElementById("catalogo");
+const contador = document.getElementById("contador");
+const buscador = document.getElementById("buscador");
+let libros = [];
+
+function mostrarLibros(libros) {
+    lista.replaceChildren();
+    libros.forEach(function (libro) {
+        const articulo = document.createElement("article");
+        articulo.classList.add("libro");
+        const titulo = document.createElement("h3");
+        const descripcion = document.createElement("p");
+        titulo.textContent = libro.Titulo;
+        descripcion.textContent = libro.Autor;
+        articulo.append(titulo, descripcion);
+        lista.appendChild(articulo);
+    });
+    contador.textContent = "Libros disponibles: " + libros.length;
+}
+
+buscador.addEventListener("input", function () {
+    const texto = buscador.value.toLowerCase();
+    const filtrados = libros.filter(function (libro) {
+        return libro.Titulo.toLowerCase().includes(texto) ||
+               libro.Autor.toLowerCase().includes(texto);
+    });
+    mostrarLibros(filtrados);
+});
+
+async function cargarLibros() {
+    try {
+        contador.textContent = "Cargando libros...";
+        const respuesta = await fetch("/libros");
+        if (!respuesta.ok) {
+            throw new Error("HTTP " + respuesta.status);
+        }
+        const datos = await respuesta.json();
+        libros = datos.Libros;
+        mostrarLibros(libros);
+    } catch (error) {
+        contador.textContent = "No se pudieron cargar los libros.";
+        console.log(error);
+    }
+}
+cargarLibros();
+
+// ÚNICA PARTE DE JAVASCRIPT QUE VAMOS A COMPLETAR EN CLASE.
+const formulario = document.getElementById("formulario");
+
+formulario.addEventListener("submit", async function(evento) {
+    evento.preventDefault();
+
+    // 01. Recoger los datos del formulario.
+    // Declara tres constantes: id, titulo y autor.
+    // IDs del HTML: "id", "titulo", "autor".
+    // Recuerda document.getElementById(...) y .value.
+
+
+    // 02. Agrupar los datos en un objeto JavaScript llamado nuevo_libro.
+    // Propiedades: id, titulo, autor (en minúsculas, como la clase Libro).
+    // Cada propiedad debe recibir la variable del paso 01, sin comillas.
+
+
+    // 03. Realizar el fetch con POST y guardar el resultado en respuesta.
+    // Recuerda await y ruta relativa "/libros".
+    // Opciones: method "POST", headers con "Content-Type": "application/json",
+    // body con JSON.stringify(nuevo_libro).
+
+
+    // 04. Recibir la respuesta del backend.
+    // Declara datos y convierte respuesta a JSON con await y .json().
+    // No hagas un segundo fetch.
+
+
+    // 05. Comprobar el resultado y actualizar el catálogo.
+    // Si !respuesta.ok, mostrar un mensaje de error con alert y salir (return).
+    // Si datos.mensaje existe, mostrarlo con alert y salir (return).
+    // Si todo está bien: guardar datos.Libros en la variable global libros,
+    // limpiar el buscador y llamar a mostrarLibros(libros).
+    // Opcional: limpiar el formulario con formulario.reset().
+
+});
