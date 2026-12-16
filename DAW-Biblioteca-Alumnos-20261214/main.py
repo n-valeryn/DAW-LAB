@@ -50,9 +50,17 @@ def obtener_libros():
 #    libros.append({"id": "4", "Titulo": "titulo4", "Autor": "Autor4"})
 #    return {"Libros": libros}
 def registrar_libro(nuevo_libro: Libro):
+    if nuevo_libro.id.strip() == "":
+        return {"Mensaje": "El id no puede estar vacío"}
+    if nuevo_libro.titulo.strip() == "":
+        return {"Mensaje": "El título no puede estar vacío"}
+    if nuevo_libro.autor.strip() == "":
+        return {"Mensaje": "El autor no puede estar vacío"}
     for libro in libros:
-        if nuevo_libro.id == libro.id:
-            return {"Mensaje": "Ya existe el libro"}    
+        if nuevo_libro.id == libro["id"]:
+            return {"Mensaje": "Ya existe un libro con esa id"}
+
+    libros.append({"id": nuevo_libro.id, "Titulo": nuevo_libro.titulo, "Autor": nuevo_libro.autor})
     return {"Libros": libros}
 
 # Probar en /docs: Try it out > Execute dos veces. Observar duplicados.

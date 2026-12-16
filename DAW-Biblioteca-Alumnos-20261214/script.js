@@ -55,17 +55,31 @@ formulario.addEventListener("submit", async function(evento) {
     // Declara tres constantes: id, titulo y autor.
     // IDs del HTML: "id", "titulo", "autor".
     // Recuerda document.getElementById(...) y .value.
+    const nuevo_id = document.getElementById("id").value;
+    const nuevo_titulo = document.getElementById("titulo").value;
+    const nuevo_autor = document.getElementById("autor").value;
 
 
     // 02. Agrupar los datos en un objeto JavaScript llamado nuevo_libro.
     // Propiedades: id, titulo, autor (en minúsculas, como la clase Libro).
     // Cada propiedad debe recibir la variable del paso 01, sin comillas.
-
+    const nuevo_libro = {
+        id: nuevo_id, 
+        titulo: nuevo_titulo, 
+        autor: nuevo_autor
+    }
 
     // 03. Realizar el fetch con POST y guardar el resultado en respuesta.
     // Recuerda await y ruta relativa "/libros".
     // Opciones: method "POST", headers con "Content-Type": "application/json",
     // body con JSON.stringify(nuevo_libro).
+    const respuesta = await fetch("/libros", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(nuevo_libro)
+    });
 
 
     // 04. Recibir la respuesta del backend.
