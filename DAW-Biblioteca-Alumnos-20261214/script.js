@@ -15,6 +15,71 @@ function mostrarLibros(libros) {
         descripcion.textContent = libro.Autor;
         articulo.append(titulo, descripcion);
         lista.appendChild(articulo);
+
+        // Creo el <div class="botones"> para poner los botones de Editar y Eliminar
+        const botones = document.createElement("div");
+        botones.classList.add("botones");
+
+        const btn_editar = document.createElement("button");
+        btn_editar.id = "btn_editar";
+        btn_editar.textContent = "Editar";
+
+        const btn_eliminar = document.createElement("button");
+        btn_eliminar.id = "btn_eliminar";
+        btn_eliminar.textContent = "Eliminar";
+
+        botones.append(btn_editar, btn_eliminar);
+        articulo.append(botones);
+
+
+    // EDITAR datos de un libro registrado
+    //const btn_editar = document.getElementById("btn_editar");
+    btn_editar.addEventListener("click", async function(evento) {
+        evento.preventDefault();
+        console.log("Editando libro...");
+
+        const form_editar = document.createElement("form");
+        const titulo_mod = document.createElement("input");
+        titulo_mod.placeholder = "Ingresa el nuevo título...";
+        const autor_mod = document.createElement("input");
+        autor_mod.placeholder = "Ingresa el nuevo autor...";
+
+        form_editar.append(titulo_mod, autor_mod);
+
+        articulo.append(form_editar);
+
+    /* const nuevo_id = document.getElementById("id").value;
+    const nuevo_titulo = document.getElementById("titulo").value;
+    const nuevo_autor = document.getElementById("autor").value;
+
+    const nuevo_libro = {
+        id: nuevo_id, 
+        titulo: nuevo_titulo, 
+        autor: nuevo_autor
+    }
+    const respuesta = await fetch("/libros", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(nuevo_libro)
+    });
+    const datos = await respuesta.json();
+    if (!respuesta.ok){
+        alert("Error al añadir libro");
+        return;
+    }
+    if (datos.mensaje){
+        alert(datos.mensaje);
+        return;
+    }
+    libros = datos.Libros; // Clave Libros   
+    buscador.value = "";
+    mostrarLibros(libros);
+    formulario.reset(); */
+    });
+
+
     });
     contador.textContent = "Libros disponibles: " + libros.length;
 }
@@ -85,7 +150,7 @@ formulario.addEventListener("submit", async function(evento) {
     // 04. Recibir la respuesta del backend.
     // Declara datos y convierte respuesta a JSON con await y .json().
     // No hagas un segundo fetch.
-
+    const datos = await respuesta.json();
 
     // 05. Comprobar el resultado y actualizar el catálogo.
     // Si !respuesta.ok, mostrar un mensaje de error con alert y salir (return).
@@ -93,5 +158,21 @@ formulario.addEventListener("submit", async function(evento) {
     // Si todo está bien: guardar datos.Libros en la variable global libros,
     // limpiar el buscador y llamar a mostrarLibros(libros).
     // Opcional: limpiar el formulario con formulario.reset().
+    if (!respuesta.ok){
+        alert("Error al añadir libro");
+        return;
+    }
+
+    if (datos.mensaje){
+        alert(datos.mensaje);
+        return;
+    }
+
+    libros = datos.Libros; // Clave Libros   
+
+    buscador.value = "";
+    mostrarLibros(libros);
+    formulario.reset();
 
 });
+
