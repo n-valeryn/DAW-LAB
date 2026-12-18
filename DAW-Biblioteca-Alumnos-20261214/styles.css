@@ -56,3 +56,8 @@ button { padding: 6px 12px; cursor: pointer; }
     background-color: #163556;  color: white;
     border: 2px solid #0a1725;
 }
+
+#btn_cancelar {
+    background-color: white; color: red;
+    border: none; border: 1px solid red;
+}

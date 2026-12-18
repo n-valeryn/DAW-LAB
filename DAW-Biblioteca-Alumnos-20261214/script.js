@@ -40,6 +40,7 @@ function mostrarLibros(libros) {
         const botonEditar = document.createElement("button");
         botonEditar.id = "botonEditar";
         botonEditar.textContent = "Editar";
+        // la funcion se realiza al hacer click en el boton
         botonEditar.addEventListener("click", function() {modificarlibro(libro, articulo)}); 
 
         const botonEliminar = document.createElement("button");
@@ -162,8 +163,10 @@ formulario.addEventListener("submit", async function(evento) {
 async function eliminarlibro(id) {
     console.log("Eliminando libro...");
 
+    // confirmacion para eliminar
     if (!confirm("¿Seguro que quieres eliminar el libro?")){return;}
 
+    // metodo delete para borrar el registro
     const respuesta = await fetch("/libros/" +encodeURIComponent(id),{
         method: "DELETE"
     });
@@ -203,10 +206,12 @@ async function eliminarlibro(id) {
 async function modificarlibro(libro, articulo) {
     console.log("Editando libro...");
 
+    // si el editor ya esta abierto, no abrir otro
     if (articulo.querySelector(".form_editar")){
         return;
-    } // si el editor ya esta abierto, no abrir otro
+    }
 
+    // creo el <form>
     const form_editar = document.createElement("form");
     form_editar.classList.add("form_editar");
 
@@ -223,11 +228,19 @@ async function modificarlibro(libro, articulo) {
     btn_submit_editar.textContent = "Guardar";
     btn_submit_editar.id = "btn-submit";
 
-    form_editar.append(titulo_input, autor_input, btn_submit_editar);
-    articulo.append(form_editar);
+    const btn_cancelar = document.createElement("button");
+    btn_cancelar.type = "button";
+    btn_cancelar.textContent = "Cancelar";
+    btn_cancelar.id = "btn_cancelar";
 
+    form_editar.append(titulo_input, autor_input, btn_submit_editar, btn_cancelar);
+    articulo.append(form_editar); // pongo el formulario dentro de la tarjeta
 
-    // EL PUT SE REALIZA CON EL SUBMIT, NO AL ABRIR EL EDITOR
+    btn_cancelar.addEventListener("click", function() {
+        form_editar.remove();
+    })
+
+    // EL PUT SE REALIZA CON EL SUBMIT del form, NO AL ABRIR EL EDITOR
     form_editar.addEventListener("submit", async function (evento) {
 
         evento.preventDefault();
